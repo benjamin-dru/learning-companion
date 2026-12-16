@@ -9,7 +9,7 @@ It runs as a [Claude](https://claude.ai) skill: the behaviour lives in [`SKILL.m
 
 ## Why I built it
 
-Reading security news and tutorials is easy; being able to explain integer underflows or the CIA triad under pressure in an interview or incident call is not. Passive reading fades fast. This system forces **active recall** (you answer before seeing the answer), **verbal explanation** (answers are dictated, not typed) and **spaced repetition** (each question returns just before you'd forget it).
+Reading security news and tutorials is easy. Being able to explain integer underflows or the CIA triad under pressure during a customer call, less so. Passive reading fades fast. This system forces **active recall** (you answer before seeing the answer), **verbal explanation** (answers are dictated, not typed) and **spaced repetition** (each question returns just before you'd forget it). 
 
 ## How it works
 
