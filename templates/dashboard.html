@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning mastery</title>
+<meta name="claude:search" content="A personal study dashboard showing cybersecurity learning progress. A hollow donut chart is split by confidence level, each band sized by its share of topics and coloured from red to green, with grey for untested topics and the mastery percentage in the centre. A list below groups topics by score with next review dates.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1512);--ink:light-dark(#14201b,#e8efe9);--mut:light-dark(#5b6b63,#9aaba2);--band:#00463c;--line:light-dark(#e3e9e5,#22302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:28px 20px 20px}
+header div,main{max-width:1000px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,46px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 6px}
+header p{margin:0;color:#e6f5c8}
+main{padding:24px 20px 40px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;max-width:420px;display:block;margin:0 auto}
+.pct{font:700 64px "Inter Tight",Inter,sans-serif;fill:var(--ink)}
+.lab{font:600 18px Inter,sans-serif;fill:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stats div{border-top:3px solid var(--line);padding-top:8px}
+.stats b{display:block;font:700 34px "Inter Tight",Inter,sans-serif}
+.stats span{color:var(--mut);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mut)}
+.key i,.grp i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+h2{font:700 24px/1.1 "Inter Tight",Inter,sans-serif;margin:36px 0 12px}
+.grp{border-top:1px solid var(--line);padding:12px 0}
+.grp h3{margin:0 0 6px;font-size:16px}
+.grp ul{margin:0;padding:0;list-style:none}
+.grp li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;flex-wrap:wrap}
+.grp small{color:var(--mut)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0;background:var(--line)}.bar span{display:block;height:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px}.card{border-top:1px solid var(--line);padding-top:14px;text-align:center}.card svg{max-width:170px}.card h3{font-size:15px;line-height:1.3;margin:10px 0 4px}.card small{color:var(--mut);font-size:13px}
+.empty{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:13px;margin-top:28px}
+path.seg{transition:opacity .2s}path.seg:hover{opacity:.75}
+@media(prefers-reduced-motion:reduce){path.seg{transition:none}}
+</style></head><body>
+<header><div><h1 id="hd">Mastery</h1><p id="sub"></p></div></header>
+<main>
+<div class="top">
+<svg id="d" viewBox="0 0 400 400" role="img" aria-label="Mastery donut chart"></svg>
+<div><div class="stats" id="st"></div><div class="key" id="key"></div></div>
+</div>
+<h2>By material</h2>
+<div id="list" class="cards"></div>
+<footer id="ft"></footer>
+</main>
+<script>
+{
+// Snapshot of Learning Tracker.xlsx (Tracker + Question Bank).
+const updated="sample data";
+const mats=[
+{t:"Basics of Computer Networks",c:"Networking",weak:"OSI layer numbers",q:[[5,"2099-01-01"],[5,"2099-01-01"],[4,"2099-01-01"],[5,"2099-01-01"],[3,"2099-01-01"],[5,"2099-01-01"],[4,"2099-01-01"],[0,""],[2,""],[5,"2099-01-01"]]},
+{t:"Key Security Concepts to Learn for a Career in Cybersecurity",c:"Fundamentals",weak:"",q:[[5,"2099-01-01"],[4,"2099-01-01"],[5,"2099-01-01"],[5,"2099-01-01"],[5,"2099-01-01"],[3,"2099-01-01"],[5,"2099-01-01"],[5,"2099-01-01"],[4,"2099-01-01"],[5,"2099-01-01"],[5,"2099-01-01"],[5,"2099-01-01"],[0,""],[0,""],[1,""]]},
+{t:"A Guide to Secrets Management",c:"Cloud Security",weak:"secret zero problem",q:[[3,"2099-01-01"],[2,""],[4,"2099-01-01"],[1,""],[3,"2099-01-01"],[1,""],[0,""],[0,""],[0,""],[0,""],[0,""],[0,""]]},
+{t:"Example CVE write-up",c:"Vulnerabilities & CVEs",weak:"integer underflow",q:[[4,"2099-01-01"],[5,"2099-01-01"],[1,""],[3,"2099-01-01"],[2,""],[0,""],[0,""],[0,""],[0,""],[0,""]]}
+];
+
+// q entries are [score, next review]; score 0 / next "" = never asked, due now
+mats.forEach(m=>{m.nx=m.q.map(x=>x[1]);m.q=m.q.map(x=>x[0])});
+const L=[{k:5,n:"5 · Mastered",col:"#43A047"},{k:4,n:"4 · Solid",col:"#1E88E5"},{k:3,n:"3 · Mostly there",col:"#FDD835"},{k:2,n:"2 · Patchy",col:"#FB8C00"},{k:1,n:"1 · Can't explain yet",col:"#E53935"},{k:0,n:"Not asked yet",col:"#BDBDBD"}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all=mats.flatMap(m=>m.q), n=all.length, cnt=k=>all.filter(v=>v===k).length;
+const m5=cnt(5), pct=n?Math.round(m5/n*100):0, asked=n-cnt(0);
+const d=new Date(),today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dueOf=m=>m.nx.filter(x=>x===""||x<=today).length, due=mats.reduce((a,m)=>a+dueOf(m),0);
+document.getElementById("hd").textContent=pct+"% mastered so far";
+document.getElementById("sub").textContent=m5+" of "+n+" questions at confidence 5, across "+mats.length+" materials";
+function donut(qs,big){const t=qs.length,c=k=>qs.filter(v=>v===k).length,p=t?Math.round(c(5)/t*100):0;
+ const groups=L.map(x=>({...x,cnt:c(x.k)})).filter(g=>g.cnt);
+ const cx=200,cy=200,R=170,r=118,gap=groups.length>1?0.025:0;let a0=-Math.PI/2,o="";
+ const pt=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+ groups.forEach(g=>{const span=2*Math.PI*g.cnt/t,a1=a0+span-gap,tip=`${g.n}: ${g.cnt} of ${t} questions (${Math.round(g.cnt/t*100)}%)`;
+  if(groups.length===1){o+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${g.col}" stroke-width="${R-r}"><title>${esc(tip)}</title></circle>`}
+  else{const lg=(a1-a0)>Math.PI?1:0,[x1,y1]=pt(R,a0),[x2,y2]=pt(R,a1),[x3,y3]=pt(r,a1),[x4,y4]=pt(r,a0);
+  o+=`<path class="seg" d="M${x1} ${y1}A${R} ${R} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${lg} 0 ${x4} ${y4}Z" fill="${g.col}"><title>${esc(tip)}</title></path>`}
+  a0+=span});
+ return o+`<text class="pct" x="200" y="${big?210:218}" text-anchor="middle"${big?"":' style="font-size:80px"'}>${p}%</text><text class="lab" x="200" y="${big?242:262}" text-anchor="middle"${big?"":' style="font-size:26px"'}>mastery</text>`}
+document.getElementById("d").innerHTML=donut(all,true);
+document.getElementById("st").innerHTML=[[n,"questions"],[asked,"asked so far"],[due,"questions due today"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+document.getElementById("key").innerHTML=L.map(x=>`<span><i style="background:${x.col}"></i>${x.n} (${cnt(x.k)})</span>`).join("");
+document.getElementById("list").innerHTML=mats.map(m=>{const t=m.q.length,mm=m.q.filter(v=>v===5).length;
+ return `<div class="card"><svg viewBox="0 0 400 400" role="img" aria-label="${esc(m.t)} mastery">${donut(m.q,false)}</svg><h3>${esc(m.t)}</h3><small>${esc(m.c)} · ${mm} of ${t} mastered · ${dueOf(m)} due today${m.weak?`<br>Weak: ${esc(m.weak)}`:""}</small></div>`}).join("");
+document.getElementById("ft").textContent="Sample data. Replace the mats array with rows from your Learning Tracker.xlsx.";
+}
+</script>
+</body></html>
