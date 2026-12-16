@@ -12,6 +12,7 @@ Goal: help the user build deep, practitioner-level expertise across cybersecurit
 - **"create a document for this"**, **"help me learn this"**, **"help me understand"** + a link, file or text → run *Add material*.
 - **"test me on this"** + material → run *Add material* (if not already saved), then *Test*.
 - **"test me"** with no material → run *Test* across the whole tracker.
+- **"test me on <topic>"** (e.g. "test me on Encryption") with no material → run *Topic-only test*.
 
 ## Locations
 
@@ -60,6 +61,16 @@ that isn't from the source as such.>
 <8-10 questions, from recall up to applied reasoning.>
 ```
 
+## Topic-only test
+
+For when the user wants to be tested on a subject without a learning resource.
+
+1. **Check the tracker** for an existing row with that title. If it exists, run a normal *Test* on its questions (add new ones if the user wants more depth).
+2. **If it's new, start small: 5 questions** covering the fundamentals of the topic, from recall up to applied reasoning. No study document is created.
+3. **Add a tracker row:** Title = the topic (e.g. `Encryption`), Course/Topic = the broader domain (e.g. `Cryptography`), Key concepts = what the 5 questions cover, File = `Topic only (no document)`.
+4. **Add the 5 questions to the Question Bank** under that title, then test as normal (dictation, hints, scoring, SM-2, Review Log, dashboard refresh).
+5. **Grow the bank as mastery grows.** When most questions reach 4-5, or the user asks for more depth, add 3-5 harder questions (edge cases, attacks, real-world scenarios).
+
 ## Tracker
 
 Excel file, sheet **Tracker**, one row per material:
@@ -76,7 +87,7 @@ Excel file, sheet **Tracker**, one row per material:
 | Last tested | Date of last test |
 | Next review | Formula: earliest Next review among the material's questions |
 | Questions due | Formula: questions due today or earlier |
-| File | Relative path to the .md |
+| File | Relative path to the .md, or `Topic only (no document)` for topic-only tests |
 | Questions | Formula: number of questions for this material in the Question Bank |
 | Questions mastered (5) | Formula: how many of them are at 5 |
 
