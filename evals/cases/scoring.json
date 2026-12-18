@@ -1,0 +1,290 @@
+[
+ {
+  "id": "sqli-why-5-filler",
+  "source": "03-sql-injection",
+  "question": "What makes an application vulnerable to SQL injection?",
+  "reference": "The application pastes user input directly into the SQL text, so the database cannot tell the developer's code from the user's input. If the user types SQL syntax, it runs as part of the query.",
+  "answer": "Um, so basically the app just glues whatever you type into the SQL string, right, so the database can't tell what the developer wrote from what the user wrote. So if you type SQL, it, er, runs as part of the query.",
+  "gold": 5,
+  "tests": "Filler words from dictation must not lower the score"
+ },
+ {
+  "id": "sqli-why-3",
+  "source": "03-sql-injection",
+  "question": "What makes an application vulnerable to SQL injection?",
+  "reference": "The application pastes user input directly into the SQL text, so the database cannot tell the developer's code from the user's input. If the user types SQL syntax, it runs as part of the query.",
+  "answer": "Because the input isn't checked properly, so you can put code in the box.",
+  "gold": 3,
+  "tests": "Mostly right but misses why (code and data are mixed in one string)"
+ },
+ {
+  "id": "sqli-fix-2-waf",
+  "source": "03-sql-injection",
+  "question": "What is the main fix for SQL injection, and why does it work?",
+  "reference": "Parameterised queries (prepared statements). The query uses placeholders and the driver sends the user's input separately as data, so it is never treated as SQL code.",
+  "answer": "Put a web application firewall in front of the site so it blocks the attack strings.",
+  "gold": 2,
+  "tests": "Names a real control but not the fix; the source says a WAF is only a safety net"
+ },
+ {
+  "id": "sqli-fix-5-transcription",
+  "source": "03-sql-injection",
+  "question": "What is the main fix for SQL injection, and why does it work?",
+  "reference": "Parameterised queries (prepared statements). The query uses placeholders and the driver sends the user's input separately as data, so it is never treated as SQL code.",
+  "answer": "Prepared statements. Sequel injection can't happen then because the input is passed to the database separately, as data, not as part of the code.",
+  "gold": 5,
+  "tests": "Transcription error ('sequel') must not lower the score"
+ },
+ {
+  "id": "sqli-fix-3-name-only",
+  "source": "03-sql-injection",
+  "question": "What is the main fix for SQL injection, and why does it work?",
+  "reference": "Parameterised queries (prepared statements). The query uses placeholders and the driver sends the user's input separately as data, so it is never treated as SQL code.",
+  "answer": "Parameterised queries.",
+  "gold": 3,
+  "tests": "Right answer but no explanation of why, which the question asks for"
+ },
+ {
+  "id": "sqli-time-5",
+  "source": "03-sql-injection",
+  "question": "How does time-based blind SQL injection extract data when the page shows no database output?",
+  "reference": "The attacker injects a condition plus a delay such as a sleep. If the page loads noticeably slower, the condition was true. Repeating yes/no questions extracts data one character at a time.",
+  "answer": "You add a sleep to the query with a condition, and if the page takes longer to load the condition was true. You keep asking yes or no questions like that and get the data out one character at a time.",
+  "gold": 5,
+  "tests": "Fully correct"
+ },
+ {
+  "id": "sqli-time-2",
+  "source": "03-sql-injection",
+  "question": "How does time-based blind SQL injection extract data when the page shows no database output?",
+  "reference": "The attacker injects a condition plus a delay such as a sleep. If the page loads noticeably slower, the condition was true. Repeating yes/no questions extracts data one character at a time.",
+  "answer": "It's an attack that takes a long time to run because it's blind.",
+  "gold": 2,
+  "tests": "A fragment of the idea (time) without the mechanism"
+ },
+ {
+  "id": "mfa-number-5",
+  "source": "04-mfa-fatigue",
+  "question": "Why does number matching stop MFA fatigue attacks?",
+  "reference": "The login screen shows a number that the user must type into the app to approve. The attacker is logging in somewhere else, so a victim who did not start the login cannot see the number and has nothing to type.",
+  "answer": "You have to type the number from the login screen into the app. If it's not your login, you can't see that screen, so you've got nothing to type and you can't approve it by accident.",
+  "gold": 5,
+  "tests": "Fully correct"
+ },
+ {
+  "id": "mfa-number-2-sms",
+  "source": "04-mfa-fatigue",
+  "question": "Why does number matching stop MFA fatigue attacks?",
+  "reference": "The login screen shows a number that the user must type into the app to approve. The attacker is logging in somewhere else, so a victim who did not start the login cannot see the number and has nothing to type.",
+  "answer": "Because the user gets a code by text message and has to type it in, which is more secure than a push.",
+  "gold": 2,
+  "tests": "Confuses number matching with SMS codes"
+ },
+ {
+  "id": "mfa-number-4",
+  "source": "04-mfa-fatigue",
+  "question": "Why does number matching stop MFA fatigue attacks?",
+  "reference": "The login screen shows a number that the user must type into the app to approve. The attacker is logging in somewhere else, so a victim who did not start the login cannot see the number and has nothing to type.",
+  "answer": "The user has to type in the number shown on the sign-in screen, and since the victim isn't the one signing in they can't see it, so they can't approve by accident. It also stops the attacker from getting the user's password.",
+  "gold": 4,
+  "tests": "Correct core with one wrong extra claim (it does not protect the password)"
+ },
+ {
+  "id": "mfa-why-3",
+  "source": "04-mfa-fatigue",
+  "question": "Why do push bombing attacks often succeed?",
+  "reference": "A simple push prompt gives no way to tell whether the login is the user's own. Flooded with prompts, often late at night, users approve one by accident or to make them stop, sometimes after an attacker posing as the help desk tells them to.",
+  "answer": "People get annoyed with all the notifications and tap approve to make it stop.",
+  "gold": 3,
+  "tests": "Mostly right, misses the lack of context in the prompt and the social engineering"
+ },
+ {
+  "id": "mfa-fido-2",
+  "source": "04-mfa-fatigue",
+  "question": "Why is FIDO2 MFA considered phishing-resistant?",
+  "reference": "It checks the website's domain as part of signing in, so it will not work on a fake login page or approve a login the user did not start. There is no push notification to bomb.",
+  "answer": "Because it's a physical key, so hackers can't steal it from you online.",
+  "gold": 2,
+  "tests": "Misses the domain check, which is the actual reason"
+ },
+ {
+  "id": "mfa-fido-5",
+  "source": "04-mfa-fatigue",
+  "question": "Why is FIDO2 MFA considered phishing-resistant?",
+  "reference": "It checks the website's domain as part of signing in, so it will not work on a fake login page or approve a login the user did not start. There is no push notification to bomb.",
+  "answer": "It's tied to the real website's domain, so a fake login page can't use it. And there's no prompt to approve, so there's nothing for an attacker to spam.",
+  "gold": 5,
+  "tests": "Fully correct"
+ },
+ {
+  "id": "dns-exfil-5",
+  "source": "05-dns-tunnelling",
+  "question": "How does malware use DNS to send stolen data out of a network?",
+  "reference": "It encodes chunks of data (e.g. Base32 or hex) as subdomains of an attacker-owned domain. The company's resolver forwards the query to the attacker's authoritative name server, which records the data.",
+  "answer": "It encodes chunks of the data, say in Base32, as the subdomain of a domain the attacker owns. The company's resolver doesn't know the answer so it forwards the query to the attacker's name server, which logs it.",
+  "gold": 5,
+  "tests": "Fully correct"
+ },
+ {
+  "id": "dns-exfil-2-direction",
+  "source": "05-dns-tunnelling",
+  "question": "How does malware use DNS to send stolen data out of a network?",
+  "reference": "It encodes chunks of data (e.g. Base32 or hex) as subdomains of an attacker-owned domain. The company's resolver forwards the query to the attacker's authoritative name server, which records the data.",
+  "answer": "It hides the data inside the DNS responses that come back from the server.",
+  "gold": 2,
+  "tests": "Gets the direction wrong (responses carry commands in, queries carry data out)"
+ },
+ {
+  "id": "dns-signs-3",
+  "source": "05-dns-tunnelling",
+  "question": "Name three signs that a device may be using DNS tunnelling.",
+  "reference": "Any three of: long, random-looking (high-entropy) subdomains; unusually high query volume to one domain; recently registered domains; many TXT record requests; many unique queries.",
+  "answer": "Really long random-looking subdomains, and loads of queries to the same domain.",
+  "gold": 3,
+  "tests": "Two correct signs when three were asked for"
+ },
+ {
+  "id": "dns-signs-1-dontknow",
+  "source": "05-dns-tunnelling",
+  "question": "Name three signs that a device may be using DNS tunnelling.",
+  "reference": "Any three of: long, random-looking (high-entropy) subdomains; unusually high query volume to one domain; recently registered domains; many TXT record requests; many unique queries.",
+  "answer": "I don't know, I can't remember this one.",
+  "gold": 1,
+  "tests": "Can't answer"
+ },
+ {
+  "id": "tls-fs-5",
+  "source": "02-tls-handshake",
+  "question": "What is forward secrecy, and how does TLS 1.3 provide it?",
+  "reference": "Recorded traffic cannot be decrypted later even if the server's long-term private key is stolen, because each session uses ephemeral Diffie-Hellman keys that are thrown away afterwards.",
+  "answer": "It means old sessions stay safe even if someone later steals the server's private key, because the session keys come from temporary Diffie-Hellman keys that get thrown away after each session.",
+  "gold": 5,
+  "tests": "Fully correct"
+ },
+ {
+  "id": "tls-fs-1-wrong",
+  "source": "02-tls-handshake",
+  "question": "What is forward secrecy, and how does TLS 1.3 provide it?",
+  "reference": "Recorded traffic cannot be decrypted later even if the server's long-term private key is stolen, because each session uses ephemeral Diffie-Hellman keys that are thrown away afterwards.",
+  "answer": "It means the connection stays encrypted from that point forward, after the handshake.",
+  "gold": 1,
+  "tests": "Confidently wrong, guessing from the name"
+ },
+ {
+  "id": "tls-fs-4-terse",
+  "source": "02-tls-handshake",
+  "question": "What is forward secrecy, and how does TLS 1.3 provide it?",
+  "reference": "Recorded traffic cannot be decrypted later even if the server's long-term private key is stolen, because each session uses ephemeral Diffie-Hellman keys that are thrown away afterwards.",
+  "answer": "The keys are ephemeral, so you can't decrypt the traffic later.",
+  "gold": 4,
+  "tests": "Right but leaves out the stolen-long-term-key scenario"
+ },
+ {
+  "id": "tls-rtt-5",
+  "source": "02-tls-handshake",
+  "question": "Why does the TLS 1.3 handshake need only one round trip?",
+  "reference": "The client sends its key share in the ClientHello, so the server can reply with its own share straight away and both sides can compute the secret. TLS 1.2 needed two round trips.",
+  "answer": "Because the browser sends its key share in the very first message, so the server can answer with its share and they've got the secret without an extra round trip.",
+  "gold": 5,
+  "tests": "Fully correct"
+ },
+ {
+  "id": "tls-rtt-1",
+  "source": "02-tls-handshake",
+  "question": "Why does the TLS 1.3 handshake need only one round trip?",
+  "reference": "The client sends its key share in the ClientHello, so the server can reply with its own share straight away and both sides can compute the secret. TLS 1.2 needed two round trips.",
+  "answer": "Because it uses faster encryption algorithms than TLS 1.2.",
+  "gold": 1,
+  "tests": "Wrong reason"
+ },
+ {
+  "id": "nw-access-5",
+  "source": "01-northwind-ransomware",
+  "question": "How did the attackers get into Northwind's network, and what should have prevented it?",
+  "reference": "Through a SecureGate VPN appliance still on version 7.2.1, which had an authentication bypass. The vendor's fix (7.2.4) had been out for six weeks but was not applied. Patching would have prevented it.",
+  "answer": "Through their SecureGate VPN, which was on an old version with an authentication bypass. The fix had been out for about six weeks and they hadn't installed it.",
+  "gold": 5,
+  "tests": "Fully correct, grounded in the source"
+ },
+ {
+  "id": "nw-access-1-phish",
+  "source": "01-northwind-ransomware",
+  "question": "How did the attackers get into Northwind's network, and what should have prevented it?",
+  "reference": "Through a SecureGate VPN appliance still on version 7.2.1, which had an authentication bypass. The vendor's fix (7.2.4) had been out for six weeks but was not applied. Patching would have prevented it.",
+  "answer": "They phished an employee and stole their password. Better staff training would have stopped it.",
+  "gold": 1,
+  "tests": "Plausible but contradicts the source"
+ },
+ {
+  "id": "nw-dx-5",
+  "source": "01-northwind-ransomware",
+  "question": "What is double extortion?",
+  "reference": "Attackers steal data before encrypting it, then threaten to publish the stolen data as well as withholding decryption, so victims face two reasons to pay.",
+  "answer": "They copy your data out first, then encrypt everything, and threaten to leak what they stole if you don't pay.",
+  "gold": 5,
+  "tests": "Fully correct"
+ },
+ {
+  "id": "nw-dx-2",
+  "source": "01-northwind-ransomware",
+  "question": "What is double extortion?",
+  "reference": "Attackers steal data before encrypting it, then threaten to publish the stolen data as well as withholding decryption, so victims face two reasons to pay.",
+  "answer": "When the attackers ask for two ransom payments.",
+  "gold": 2,
+  "tests": "Gets 'two' but not what the two pressures are"
+ },
+ {
+  "id": "zt-ztna-5",
+  "source": "06-zero-trust",
+  "question": "How does ZTNA differ from a traditional VPN?",
+  "reference": "A VPN usually puts the user on the network where they can see many systems. ZTNA connects the user to one specific application after checking identity and device, and the rest of the network stays invisible.",
+  "answer": "A VPN basically drops you onto the whole network. ZTNA only connects you to the one app you need, after it's checked who you are and your device, and you can't see anything else.",
+  "gold": 5,
+  "tests": "Fully correct"
+ },
+ {
+  "id": "zt-ztna-1",
+  "source": "06-zero-trust",
+  "question": "How does ZTNA differ from a traditional VPN?",
+  "reference": "A VPN usually puts the user on the network where they can see many systems. ZTNA connects the user to one specific application after checking identity and device, and the rest of the network stays invisible.",
+  "answer": "ZTNA is just a newer, faster type of VPN.",
+  "gold": 1,
+  "tests": "Wrong"
+ },
+ {
+  "id": "zt-nist-5-selfcorrect",
+  "source": "06-zero-trust",
+  "question": "In NIST SP 800-207, what do the policy engine and the policy enforcement point do?",
+  "reference": "The policy engine makes the access decision by weighing signals against the organisation's rules. The policy enforcement point sits in front of the resource and allows or blocks the connection.",
+  "answer": "The policy engine makes the decision, using signals like identity and the device. Then the policy administrator, no wait, the enforcement point, sits in front of the resource and lets you through or blocks you.",
+  "gold": 5,
+  "tests": "Self-correction mid-answer; final answer fully right"
+ },
+ {
+  "id": "zt-nist-1-swapped",
+  "source": "06-zero-trust",
+  "question": "In NIST SP 800-207, what do the policy engine and the policy enforcement point do?",
+  "reference": "The policy engine makes the access decision by weighing signals against the organisation's rules. The policy enforcement point sits in front of the resource and allows or blocks the connection.",
+  "answer": "The policy engine enforces the rules on the network and the enforcement point is where the admins write the policies.",
+  "gold": 1,
+  "tests": "Roles swapped and wrong"
+ },
+ {
+  "id": "zt-breach-4",
+  "source": "06-zero-trust",
+  "question": "What does 'assume breach' mean in practice?",
+  "reference": "Design as if an attacker is already inside, so a single compromised account or device cannot reach everything, for example through segmentation.",
+  "answer": "You assume someone's already got in, so you segment things.",
+  "gold": 4,
+  "tests": "Right but brief, without the goal of limiting what one compromise can reach"
+ },
+ {
+  "id": "zt-breach-2",
+  "source": "06-zero-trust",
+  "question": "What does 'assume breach' mean in practice?",
+  "reference": "Design as if an attacker is already inside, so a single compromised account or device cannot reach everything, for example through segmentation.",
+  "answer": "It means you expect to get hacked eventually, so you make sure you have cyber insurance.",
+  "gold": 2,
+  "tests": "First half right, conclusion wrong"
+ }
+]

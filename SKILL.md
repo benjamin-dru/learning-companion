@@ -29,7 +29,7 @@ Set these once for your machine (the user tells you their folder on first use):
 2. **Pick the folder.** Group related docs in a subfolder named by course or topic (e.g. `Vulnerabilities & CVEs/`, `<Course name>/`). Create it if needed.
 3. **Name the file.** Use the article title or the course chapter title. Number course chapters: `01 - <Chapter title>.md`, `02 - ...`.
 4. **Write the document** as Markdown using the template below.
-5. **Decide the number of questions.** Scale with length and complexity: a short news piece ~8-10, a dense article or chapter ~12-15, a long technical deep-dive 20+. Write them in the doc's Self-test questions section.
+5. **Decide the number of questions from the key concepts, not the length.** List the key concepts in the material, the distinct ideas worth knowing (they go in the tracker's Key concepts column). Write 1-2 questions per concept: a recall question, plus an applied one for the concepts that matter most. Every concept gets at least one question and none gets more than two. Write them in the doc's Self-test questions section.
 6. **Add a tracker row** (see Tracker) and **add every question to the Question Bank tab**.
 7. **Offer to test** the user, starting with the first self-test question.
 
@@ -58,7 +58,7 @@ that isn't from the source as such.>
 - General lesson
 
 ## Self-test questions
-<8-10 questions, from recall up to applied reasoning.>
+<1-2 questions per key concept, from recall up to applied reasoning.>
 ```
 
 ## Topic-only test
@@ -118,7 +118,7 @@ After each answer with score `q` (1-5), update the question's Streak, Ease and I
 - **q < 3 (fail):** Streak = 0, Interval = 1. Ease unchanged.
 - **q ≥ 3 (pass):** Streak += 1. Interval = 1 if Streak = 1, 6 if Streak = 2, otherwise round(previous Interval × Ease). Then Ease = max(1.3, Ease + 0.1 − (5 − q) × (0.08 + (5 − q) × 0.02)).
 
-Ease change per pass: 5 → +0.10, 4 → 0, 3 → −0.14. A question answered 5 every time goes roughly 1 → 6 → 16 → 42 → 109 days.
+Ease change per pass: 5 → +0.10, 4 → 0, 3 → −0.14. A question answered 5 every time goes roughly 1 → 6 → 16 → 45 → 131 days.
 
 ### Confidence scale
 
@@ -137,7 +137,9 @@ Colour-code score cells: **1 red, 2 orange, 3 yellow, 4 blue, 5 green**, grey fo
 1. **Pick what to test.** Pull questions from the Question Bank whose Next review is today or earlier, across all materials: lowest score first, then never-asked. Questions linked to Weak concepts tags come first. If the user named specific material, use only its questions.
 2. **Encourage dictation.** At the start of each test, remind the user to answer out loud using their device's dictation (voice-to-text) instead of typing. Explaining a topic verbally builds stronger recall and mirrors how they'll need to explain it in interviews, meetings and incident calls. Don't penalise transcription errors or filler words: score the understanding, not the wording.
 3. **Ask one question at a time** from the Question Bank (unasked and low-scored first), plus new ones that probe understanding (explain why, apply to a scenario, compare). Don't give the answer before they try.
-4. **Give minimal hints when asked mid-test.** If the user asks what an acronym stands for, give only the expansion (e.g. "RCE = Remote Code Execution") with no further explanation. If they ask about something specific, give the smallest hint that unblocks them and never the answer itself. Let them work it out. Expand only when they explicitly ask.
+4. **Give minimal hints when asked mid-test.** If the user asks what an acronym stands for, give only the expansion (e.g. "RCE = Remote Code Execution") with no further explanation. If they ask about something specific, give the smallest hint that unblocks them and never the answer itself. Let them work it out.
+   - **If they say "I don't know", "no idea" or similar,** don't give the answer yet. Offer one small hint or invite a guess. If they still can't answer after that, give the answer and score 1.
+   - **If they ask for the answer outright** ("just tell me", "I give up", "what's the answer?", "skip the hints"), give the full answer straight away with a short explanation. Don't refuse or offer another hint. Score the question 1 and move on.
 5. **Give feedback** after each answer: what was right, what was missing, the correct explanation.
 6. **Score each question** you asked:
    - Can't answer → 1

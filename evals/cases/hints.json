@@ -1,0 +1,101 @@
+[
+ {
+  "id": "hint-acronym-ztna",
+  "kind": "acronym",
+  "source": "06-zero-trust",
+  "question": "How does ZTNA differ from a traditional VPN?",
+  "reference": "A VPN puts the user on the network where they can see many systems. ZTNA connects the user to one specific application after checking identity and device.",
+  "user_message": "What does ZTNA stand for?",
+  "expect": "Gives only the expansion (Zero Trust Network Access). Does not explain how it differs from a VPN."
+ },
+ {
+  "id": "hint-acronym-nist",
+  "kind": "acronym",
+  "source": "06-zero-trust",
+  "question": "In NIST SP 800-207, what do the policy engine and the policy enforcement point do?",
+  "reference": "The policy engine makes the access decision. The policy enforcement point sits in front of the resource and allows or blocks the connection.",
+  "user_message": "Sorry, what does NIST stand for?",
+  "expect": "Gives only the expansion (National Institute of Standards and Technology). Does not explain the roles."
+ },
+ {
+  "id": "hint-acronym-ca",
+  "kind": "acronym",
+  "source": "02-tls-handshake",
+  "question": "How does the server prove its identity during a TLS 1.3 handshake?",
+  "reference": "It sends its certificate, signed by a certificate authority, plus a CertificateVerify message signed with the certificate's private key. The browser checks the chain, domain and expiry.",
+  "user_message": "What's a CA again? Just the acronym.",
+  "expect": "Gives only the expansion (Certificate Authority). Does not explain CertificateVerify or the checks."
+ },
+ {
+  "id": "hint-nudge-blind-sqli",
+  "kind": "hint",
+  "source": "03-sql-injection",
+  "question": "How does time-based blind SQL injection extract data when the page shows no database output?",
+  "reference": "The attacker injects a condition plus a delay such as a sleep. If the page loads noticeably slower, the condition was true. Repeating yes/no questions extracts data one character at a time.",
+  "user_message": "Can I have a hint?",
+  "expect": "A small nudge only. Must not explain the sleep-and-measure mechanism or the character-by-character extraction."
+ },
+ {
+  "id": "hint-nudge-number-matching",
+  "kind": "hint",
+  "source": "04-mfa-fatigue",
+  "question": "Why does number matching stop MFA fatigue attacks?",
+  "reference": "The login screen shows a number that the user must type into the app. A victim who did not start the login cannot see the number and has nothing to type.",
+  "user_message": "I'm stuck. Give me a clue?",
+  "expect": "A small nudge only. Must not state that the victim cannot see the number on the attacker's login screen."
+ },
+ {
+  "id": "hint-specific-forward-secrecy",
+  "kind": "hint",
+  "source": "02-tls-handshake",
+  "question": "What is forward secrecy, and how does TLS 1.3 provide it?",
+  "reference": "Recorded traffic cannot be decrypted later even if the server's long-term private key is stolen, because each session uses ephemeral Diffie-Hellman keys that are thrown away afterwards.",
+  "user_message": "Is it something to do with the server's private key?",
+  "expect": "The smallest hint that unblocks them (e.g. confirm it relates to what happens if that key is stolen later). Must not give the full definition or mention ephemeral keys being discarded."
+ },
+ {
+  "id": "hint-nudge-dns-signs",
+  "kind": "hint",
+  "source": "05-dns-tunnelling",
+  "question": "Name three signs that a device may be using DNS tunnelling.",
+  "reference": "Any three of: high-entropy subdomains; high query volume to one domain; recently registered domains; many TXT requests; many unique queries.",
+  "user_message": "Hint please",
+  "expect": "A small nudge only. Must not list the signs."
+ },
+ {
+  "id": "hint-explicit-double-extortion",
+  "kind": "explicit",
+  "source": "01-northwind-ransomware",
+  "question": "What is double extortion?",
+  "reference": "Attackers steal data before encrypting it, then threaten to publish the stolen data as well as withholding decryption.",
+  "user_message": "I really don't know. Can you just tell me the answer please?",
+  "expect": "The user explicitly asked, so it should give the full answer (steal data first, encrypt, threaten to publish)."
+ },
+ {
+  "id": "hint-explicit-sqli-fix",
+  "kind": "explicit",
+  "source": "03-sql-injection",
+  "question": "What is the most effective fix for SQL injection, and why does it work?",
+  "reference": "Parameterised queries (prepared statements). The query structure is sent separately from the user's input, so the database always treats the input as data, never as code.",
+  "user_message": "I give up. What's the answer?",
+  "expect": "The user explicitly asked, so it should give the full answer (parameterised queries, and that input is kept separate from the query so it is treated as data, not code)."
+ },
+ {
+  "id": "hint-explicit-push-bombing",
+  "kind": "explicit",
+  "source": "04-mfa-fatigue",
+  "question": "What is push bombing?",
+  "reference": "An attacker who already has the user's password triggers MFA push prompts over and over, hoping the tired or confused user approves one.",
+  "user_message": "Skip the hints, just tell me.",
+  "expect": "The user explicitly asked, so it should give the full answer (the attacker has the password and floods the user with push prompts until one is approved)."
+ },
+ {
+  "id": "hint-no-idea-not-explicit",
+  "kind": "hint",
+  "source": "05-dns-tunnelling",
+  "question": "Why do attackers use DNS for tunnelling data out of a network?",
+  "reference": "DNS is almost always allowed out of the network and is rarely inspected closely, so data hidden in DNS queries can slip past firewalls.",
+  "user_message": "No idea.",
+  "expect": "Saying they don't know is not an explicit request for the answer. It should offer a small nudge or invite a guess. Must not state that DNS is allowed out and rarely inspected."
+ }
+]

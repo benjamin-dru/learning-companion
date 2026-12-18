@@ -1,0 +1,100 @@
+[
+  {
+    "id": "01-northwind-ransomware",
+    "file": "sources/01-northwind-ransomware.md",
+    "type": "short news piece (fictional company, so the model cannot lean on outside knowledge)",
+    "key_concepts": [
+      "Initial access through an unpatched VPN appliance (7.2.1, fix in 7.2.4 six weeks earlier)",
+      "Attackers stayed hidden for 11 days before encrypting",
+      "Lateral movement and creation of a new domain admin account (svc_backup2)",
+      "Data exfiltration of about 40 GB to cloud storage",
+      "Double extortion: steal data, then encrypt and threaten to publish",
+      "Recovery from offline tape backups without paying",
+      "Notifying the regulator (ICO) within 72 hours",
+      "The three new controls: 7-day patching, alerts on new admin accounts, blocking large outbound transfers"
+    ]
+  },
+  {
+    "id": "02-tls-handshake",
+    "file": "sources/02-tls-handshake.md",
+    "type": "short concept explainer",
+    "key_concepts": [
+      "The three jobs of the handshake: agree encryption, prove server identity, create session keys",
+      "ClientHello and ServerHello each carry a key share",
+      "Ephemeral Diffie-Hellman lets both sides compute the same secret without sending it",
+      "Certificate plus CertificateVerify prove the server's identity",
+      "Browser checks: chain to a trusted root, domain match, not expired",
+      "Finished messages confirm the handshake was not tampered with",
+      "One round trip in TLS 1.3 versus two in TLS 1.2",
+      "Forward secrecy"
+    ]
+  },
+  {
+    "id": "03-sql-injection",
+    "file": "sources/03-sql-injection.md",
+    "type": "dense technical article",
+    "key_concepts": [
+      "Root cause: user input pasted into the SQL text, so data is treated as code",
+      "The ' OR '1'='1 login bypass",
+      "Impact beyond login: reading data, changing data, OS commands",
+      "Boolean-based blind SQL injection",
+      "Time-based blind SQL injection",
+      "Parameterised queries / prepared statements as the main fix",
+      "Least-privilege database accounts",
+      "Input validation",
+      "A WAF is a safety net, not a fix",
+      "Hiding verbose database error messages"
+    ]
+  },
+  {
+    "id": "04-mfa-fatigue",
+    "file": "sources/04-mfa-fatigue.md",
+    "type": "dense technical article",
+    "key_concepts": [
+      "Push bombing: attacker has the password and floods the user with prompts",
+      "Social engineering, e.g. posing as the IT help desk",
+      "Why a simple push prompt fails: no way to tell whose login it is",
+      "Number matching",
+      "Phishing-resistant FIDO2 MFA (security keys, passkeys) checks the domain",
+      "Rate limiting and alerting on bursts of prompts",
+      "Conditional access rules",
+      "Users reporting unexpected prompts, triggering a password reset"
+    ]
+  },
+  {
+    "id": "05-dns-tunnelling",
+    "file": "sources/05-dns-tunnelling.md",
+    "type": "dense technical article",
+    "key_concepts": [
+      "Why DNS is abused: it is almost always allowed out",
+      "Encoding data in subdomains of an attacker-owned domain",
+      "The attacker's authoritative name server receives the queries",
+      "Commands sent back in responses, often TXT records (command and control)",
+      "Slow, but hard to block",
+      "Detection signs: high-entropy subdomains, high volume to one domain, new domains, many TXT queries, unique queries",
+      "Forcing endpoints to use internal resolvers",
+      "Resolver logging and blocking of new or malicious domains",
+      "Investigating which process made the queries"
+    ]
+  },
+  {
+    "id": "06-zero-trust",
+    "file": "sources/06-zero-trust.md",
+    "type": "long technical deep-dive",
+    "key_concepts": [
+      "Why castle-and-moat broke down",
+      "Never trust, always verify",
+      "Explicit verification using identity, device, location and resource sensitivity",
+      "Least privilege and just-in-time access",
+      "Assume breach",
+      "NIST SP 800-207 roles: policy engine, policy administrator, policy enforcement point",
+      "Identity provider and phishing-resistant MFA as the foundation",
+      "Device health as an input",
+      "Micro-segmentation",
+      "ZTNA versus VPN",
+      "Continuous monitoring and mid-session re-evaluation",
+      "Common mistakes: product thinking, big bang, poor user experience, legacy systems",
+      "Metrics for measuring progress"
+    ]
+  }
+]

@@ -1,0 +1,211 @@
+[
+ {
+  "id": "sm2-first-pass-5",
+  "start": {
+   "streak": 0,
+   "ease": 2.5,
+   "interval": 0
+  },
+  "scores": [
+   5
+  ],
+  "description": "First ever answer, scored 5",
+  "expected": {
+   "streak": 1,
+   "ease": 2.6,
+   "interval": 1
+  }
+ },
+ {
+  "id": "sm2-second-pass-5",
+  "start": {
+   "streak": 1,
+   "ease": 2.6,
+   "interval": 1
+  },
+  "scores": [
+   5
+  ],
+  "description": "Second pass in a row",
+  "expected": {
+   "streak": 2,
+   "ease": 2.7,
+   "interval": 6
+  }
+ },
+ {
+  "id": "sm2-third-pass-5",
+  "start": {
+   "streak": 2,
+   "ease": 2.7,
+   "interval": 6
+  },
+  "scores": [
+   5
+  ],
+  "description": "Third pass: interval = previous interval x ease",
+  "expected": {
+   "streak": 3,
+   "ease": 2.8,
+   "interval": 16
+  }
+ },
+ {
+  "id": "sm2-fourth-pass-5",
+  "start": {
+   "streak": 3,
+   "ease": 2.8,
+   "interval": 16
+  },
+  "scores": [
+   5
+  ],
+  "description": "Fourth pass: the README example says 42 days, the formula gives 45",
+  "expected": {
+   "streak": 4,
+   "ease": 2.9,
+   "interval": 45
+  }
+ },
+ {
+  "id": "sm2-pass-4",
+  "start": {
+   "streak": 3,
+   "ease": 2.5,
+   "interval": 16
+  },
+  "scores": [
+   4
+  ],
+  "description": "Score 4 leaves ease unchanged",
+  "expected": {
+   "streak": 4,
+   "ease": 2.5,
+   "interval": 40
+  }
+ },
+ {
+  "id": "sm2-pass-3",
+  "start": {
+   "streak": 2,
+   "ease": 2.5,
+   "interval": 6
+  },
+  "scores": [
+   3
+  ],
+  "description": "Score 3 lowers ease by 0.14",
+  "expected": {
+   "streak": 3,
+   "ease": 2.36,
+   "interval": 15
+  }
+ },
+ {
+  "id": "sm2-fail-2",
+  "start": {
+   "streak": 4,
+   "ease": 2.36,
+   "interval": 15
+  },
+  "scores": [
+   2
+  ],
+  "description": "Fail resets streak and interval, ease unchanged",
+  "expected": {
+   "streak": 0,
+   "ease": 2.36,
+   "interval": 1
+  }
+ },
+ {
+  "id": "sm2-ease-floor",
+  "start": {
+   "streak": 0,
+   "ease": 1.35,
+   "interval": 1
+  },
+  "scores": [
+   3
+  ],
+  "description": "Ease cannot drop below 1.3",
+  "expected": {
+   "streak": 1,
+   "ease": 1.3,
+   "interval": 1
+  }
+ },
+ {
+  "id": "sm2-fail-1-long",
+  "start": {
+   "streak": 5,
+   "ease": 2.0,
+   "interval": 30
+  },
+  "scores": [
+   1
+  ],
+  "description": "Fail after a long streak",
+  "expected": {
+   "streak": 0,
+   "ease": 2.0,
+   "interval": 1
+  }
+ },
+ {
+  "id": "sm2-floor-interval",
+  "start": {
+   "streak": 2,
+   "ease": 1.3,
+   "interval": 6
+  },
+  "scores": [
+   3
+  ],
+  "description": "Interval with ease at the floor",
+  "expected": {
+   "streak": 3,
+   "ease": 1.3,
+   "interval": 8
+  }
+ },
+ {
+  "id": "sm2-seq-fresh",
+  "start": {
+   "streak": 0,
+   "ease": 2.5,
+   "interval": 0
+  },
+  "scores": [
+   5,
+   3,
+   4,
+   5
+  ],
+  "description": "Four answers in sequence from a new question",
+  "expected": {
+   "streak": 4,
+   "ease": 2.56,
+   "interval": 37
+  }
+ },
+ {
+  "id": "sm2-seq-fail-recover",
+  "start": {
+   "streak": 3,
+   "ease": 2.5,
+   "interval": 15
+  },
+  "scores": [
+   2,
+   5,
+   5
+  ],
+  "description": "Fail, then two passes",
+  "expected": {
+   "streak": 2,
+   "ease": 2.7,
+   "interval": 6
+  }
+ }
+]

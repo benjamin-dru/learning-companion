@@ -15,10 +15,10 @@ Reading security news and tutorials is easy. Being able to explain integer under
 
 1. **Add material.** Say "help me learn this" with a link or file. The assistant writes a Markdown study doc (summary, key facts, concepts explained, defender and attacker takeaways, self-test questions) and files it by topic or course.
    No resource? Say "test me on Encryption" and it starts a topic-only bank of 5 questions, growing harder as you improve.
-2. **Question bank.** The number of questions scales with the material's length and complexity. Every question gets its own row in the tracker.
+2. **Question bank.** The number of questions scales with the number of key concepts, 1-2 per concept. Every question gets its own row in the tracker.
 3. **Test.** Say "test me". It pulls questions that are due across all materials, weakest first, and asks one at a time. Ask what an acronym means and you get only the expansion, never the answer.
 4. **Score.** Each answer is scored 1 (can't explain) to 5 (fully right) and logged.
-5. **Schedule.** SM-2 sets the next review per question: a miss comes back tomorrow, a run of correct answers stretches to 1 → 6 → 16 → 42 → 109 days.
+5. **Schedule.** SM-2 sets the next review per question: a miss comes back tomorrow, a run of correct answers stretches to 1 → 6 → 16 → 45 → 131 days.
 6. **Track.** The Excel tracker and the dashboard show mastery (% of questions at 5), weak concepts, and what's due.
 
 ## What's in the repo
