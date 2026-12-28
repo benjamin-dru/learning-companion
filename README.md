@@ -30,6 +30,7 @@ Reading security news and tutorials is easy. Being able to explain integer under
 | `templates/dashboard.html` | Self-contained dashboard page (sample data) |
 | `examples/` | An example study document generated from a freeCodeCamp article |
 | `docs/dashboard.png` | Dashboard screenshot |
+| `evals/` | Test suite for the skill, with results across Claude and Mistral models |
 
 ## Setup
 
@@ -55,6 +56,10 @@ Each question stores a **streak**, an **ease** (starts at 2.5) and an **interval
 | 4 | Solid, minor slips | Blue |
 | 5 | Fully right | Green |
 | – | Not asked yet | Grey |
+
+## Evals
+
+A test suite checks the skill on answer scoring, question quality, hints and SM-2 maths, using an LLM judge and hand-labelled gold answers. Fixes found this way raised the hint pass rate from 73% to 97% on Claude Sonnet. On the same hint tests, Mistral Large scored 85% and Mistral Small 64%. See [the full results](evals/README.md).
 
 ## Roadmap
 
