@@ -93,6 +93,89 @@ class Claude:
         return ""
 
 
+MISTRAL_PREFIXES = ("mistral", "magistral", "ministral", "codestral", "devstral", "open-mistral", "pixtral")
+
+
+class Mistral:
+    """Mistral La Plateforme. The free Experiment plan allows about 1 request per second, so calls are spaced out."""
+
+    def __init__(self, max_retries: int = 5, min_gap: float = 1.2):
+        try:
+            from mistralai.client import Mistral as _Mistral
+        except ImportError:
+            try:
+                from mistralai import Mistral as _Mistral
+            except ImportError:
+                sys.exit("Install the SDK first: pip install mistralai")
+        import os
+        import threading
+        key = os.environ.get("MISTRAL_API_KEY")
+        if not key:
+            sys.exit("Set MISTRAL_API_KEY first (from console.mistral.ai)")
+        self.client = _Mistral(api_key=key)
+        self.max_retries = max_retries
+        self.min_gap = min_gap
+        self._lock = threading.Lock()
+        self._last = 0.0
+
+    def _wait_turn(self):
+        with self._lock:
+            gap = time.monotonic() - self._last
+            if gap < self.min_gap:
+                time.sleep(self.min_gap - gap)
+            self._last = time.monotonic()
+
+    def ask(self, model: str, system: str, user: str, max_tokens: int = 4000) -> str:
+        delay = 3.0
+        for attempt in range(self.max_retries + 1):
+            try:
+                self._wait_turn()
+                resp = self.client.chat.complete(
+                    model=model,
+                    max_tokens=max_tokens,
+                    messages=[{"role": "system", "content": system},
+                              {"role": "user", "content": user}],
+                )
+                content = resp.choices[0].message.content
+                if isinstance(content, list):  # some models return content chunks
+                    content = "".join(getattr(c, "text", "") or "" for c in content)
+                return content or ""
+            except Exception as e:  # rate limits, overload, network
+                status = getattr(e, "status_code", None)
+                if status in (400, 401, 403, 404):
+                    sys.exit(f"\nStopped: Mistral API error {status}. {e}\n"
+                             "401 usually means MISTRAL_API_KEY is missing or wrong in this Terminal window. "
+                             "404 usually means the model name is wrong.")
+                if attempt == self.max_retries:
+                    raise
+                print(f"  retrying after error: {e.__class__.__name__}", file=sys.stderr)
+                time.sleep(delay)
+                delay *= 2
+        return ""
+
+
+class Router:
+    """Sends each call to Claude or Mistral based on the model name, so the model under test
+    and the judge can come from different providers."""
+
+    def __init__(self):
+        self._claude = None
+        self._mistral = None
+
+    @staticmethod
+    def is_mistral(model: str) -> bool:
+        return model.lower().startswith(MISTRAL_PREFIXES)
+
+    def ask(self, model: str, system: str, user: str, max_tokens: int = 4000) -> str:
+        if self.is_mistral(model):
+            if self._mistral is None:
+                self._mistral = Mistral()
+            return self._mistral.ask(model, system, user, max_tokens)
+        if self._claude is None:
+            self._claude = Claude()
+        return self._claude.ask(model, system, user, max_tokens)
+
+
 class MockClaude:
     """Returns canned responses so the whole pipeline can be tested offline."""
 
@@ -510,7 +593,7 @@ def main():
         cfg.model = prior["model"]
     sources_list = load("sources.json")
     sources = {s["id"]: s for s in sources_list}
-    client = MockClaude() if cfg.dry_run else Claude()
+    client = MockClaude() if cfg.dry_run else Router()
 
     report = {
         "timestamp": dt.datetime.now().isoformat(timespec="seconds"),

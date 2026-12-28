@@ -1,1 +1,2 @@
 anthropic>=0.40
+mistralai>=1.0

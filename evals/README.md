@@ -63,6 +63,18 @@ python run_evals.py --rejudge results/<earlier run>.json --label "v1 re-judged"
 
 A full run makes about 70 API calls. It usually costs no more than a few dollars, but check your usage in the Anthropic console.
 
+### Testing a Mistral model
+
+The model under test can also be a Mistral model. Any model name starting with `mistral`, `magistral`, `ministral`, `codestral` or `devstral` goes to Mistral's API, and everything else goes to Anthropic's. The judge stays on Claude by default, so results stay comparable with the Claude runs.
+
+```bash
+export MISTRAL_API_KEY=...               # from console.mistral.ai
+export ANTHROPIC_API_KEY=sk-ant-...      # still needed for the judge
+python run_evals.py --model mistral-small-latest --suites hints --repeats 3 --label "mistral small hints"
+```
+
+Mistral's free Experiment plan allows about one request per second, so the script spaces out Mistral calls and runs take longer.
+
 ## Reading the results
 
 Each run prints a summary like this:
