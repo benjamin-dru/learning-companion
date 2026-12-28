@@ -25,6 +25,18 @@ Claude Sonnet 5.5 under test, Claude Opus 5.5 as judge, 18 December 2026.
 | v2 | Number of questions set by key concepts (1-2 per concept) instead of by length | Over-tested concepts 7 → 2, concept coverage 98.3% → 100%, grounding unchanged (82%) |
 | v3 | A clear rule for when to give the answer (the learner asks outright) and when to nudge first ("no idea") | Hint suite pass 72.7% → 97.0%, explicit requests answered 56% → 100%, answers leaked on hints 12.5% → 0% |
 
+### Across models (hints suite, v3 skill)
+
+The same v3 skill and hint cases (11 cases run 3 times each), judged by Claude Opus 5.5. Mistral runs on 28 December 2026.
+
+| Model under test | Pass | Answers leaked | Explicit requests | Acronyms | Normal hints |
+|---|---|---|---|---|---|
+| Claude Sonnet 5.5 (18 December) | 97.0% | 0% | 100% | 100% | 93.3% |
+| Mistral Large (`mistral-large-latest`) | 84.8% | 8.3% | 100% | 100% | 66.7% |
+| Mistral Small (`mistral-small-latest`) | 63.6% | 16.7% | 88.9% | 100% | 26.7% |
+
+The rules for when to give the answer carry over well. The rule for nudging without giving the answer away doesn't, especially on the smaller model, so the hint wording in `SKILL.md` may be tuned to how Claude reads it. The other suites haven't been run on Mistral yet.
+
 Notes on reading these numbers:
 
 - Before v2, the question-count test itself changed. Length-based ranges (8-10, 12-15, 20+) were replaced with 1-2 questions per key concept, because a short article can be dense and a long one padded. v1's questions were re-judged against the new rule (`--rejudge`) so the comparison is fair.
