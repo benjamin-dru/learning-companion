@@ -65,6 +65,8 @@ A test suite checks the skill on answer scoring, question quality, hints and SM-
 
 ## Roadmap
 
+- Expand eval set with more cases beyond realm of cybersecurity to have more conclusive results on Mistral vs Claude models
+- Re-run Scoring, questions and SM-2 maths
 - Daily "due today" reminder
 - Live dashboard that reads the tracker directly
 - Import/export to Anki
