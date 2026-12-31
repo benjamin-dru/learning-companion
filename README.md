@@ -59,7 +59,7 @@ Each question stores a **streak**, an **ease** (starts at 2.5) and an **interval
 
 ## Evals
 
-A test suite checks the skill on answer scoring, question quality, hints and SM-2 maths, using an LLM judge and hand-labelled gold answers. Fixes found this way raised the hint pass rate from 73% to 97% on Claude Sonnet. On the same hint tests, Mistral Large scored 85% and Mistral Small 64%. Mistral Large matched Claude on answer scoring and the SM-2 maths. Full results [here](evals/README.md).
+A test suite checks the skill on answer scoring, question quality, hints and SM-2 maths, using an LLM judge and hand-labelled gold answers. Fixes found this way raised the hint pass rate from 73% to 97% on Claude Sonnet. On the same hint tests, Mistral Large scored 85% and Mistral Small 64%. Mistral Large matched Claude on answer scoring and the SM-2 maths. Summary snapshot below and full results [here](evals/README.md).
 
 ![Learning Companion eval results across Claude Sonnet, Mistral Large and Mistral Small](docs/evals-across-models.png)
 
