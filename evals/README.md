@@ -39,21 +39,30 @@ The rules for when to give the answer carry over well. The rule for nudging with
 
 ### Across models (scoring, questions and SM-2)
 
-Mistral Large on the v3 skill, 31 December 2026, one run per case. Claude figures are the latest Claude run of each suite (v1 for scoring and SM-2, v2 for questions). The scoring and SM-2 rules haven't changed since v1.
+Mistral Large and Mistral Small on the v3 skill, 31 December 2026, one run per case. Claude figures are the latest Claude run of each suite (v1 for scoring and SM-2, v2 for questions). The scoring and SM-2 rules haven't changed since v1.
 
-| Measure | Claude Sonnet 5.5 | Mistral Large |
-|---|---|---|
-| Answer scoring, exact match | 71.9% | 75.0% |
-| Answer scoring, within 1 point | 100% | 96.9% |
-| Answer scoring, mean error / bias | 0.28 / -0.22 | 0.23 / -0.10 |
-| Questions grounded in the source | 81.8% | 80.3% |
-| Questions that are applied, not recall | 64.9% | 63.6% |
-| Question count in range (1-2 per concept) | 100% | 66.7% |
-| Concept coverage | 100% | 96.7% |
-| Over-tested concepts | 2 | 5 |
-| SM-2 maths | 100% | 100% |
+| Measure | Claude Sonnet 5.5 | Mistral Large | Mistral Small |
+|---|---|---|---|
+| Answer scoring, exact match | 71.9% | 75.0% | 34.4% |
+| Answer scoring, within 1 point | 100% | 96.9% | 93.8% |
+| Answer scoring, mean error / bias | 0.28 / -0.22 | 0.23 / -0.10 | 0.63 / -0.17 |
+| Questions written (6 sources) | 77 | 66 | 28 |
+| Questions grounded in the source | 81.8% | 80.3% | 100% |
+| Questions that are applied, not recall | 64.9% | 63.6% | 32.2% |
+| Question count in range (1-2 per concept) | 100% | 66.7% | 0% |
+| Concept coverage | 100% | 96.7% | 59.0% |
+| Over-tested concepts | 2 | 5 | 0 |
+| SM-2 maths | 100% | 100% | 50.0% |
 
-Mistral Large matches Claude on scoring and the SM-2 maths. Its one scoring miss was a reply cut off by the length limit before it gave a score, not a wrong score. Like Claude, it tends to score partly right answers a point too low. On questions it follows the 1-2 per concept rule less closely, writing too few for SQL injection and DNS tunnelling and doubling up on some concepts. Hints remain the biggest gap between the two models.
+Mistral Large matches Claude on scoring and the SM-2 maths. Its one scoring miss was a reply cut off by the length limit before it gave a score, not a wrong score. Like Claude, it tends to score partly right answers a point too low. On questions it follows the 1-2 per concept rule less closely, writing too few for SQL injection and DNS tunnelling and doubling up on some concepts.
+
+Mistral Small falls behind on all three suites:
+
+- **Scoring.** It breaks the skill's rule that dictation filler and transcription errors must not lower the score, taking a point off for "um" and for "sequel". It also scores some wrong answers 2 instead of 1. Two replies gave no parseable score.
+- **Questions.** It writes far fewer questions (28 against 66 for Mistral Large) and covers only 59% of key concepts. Its 100% grounded score comes from asking simple recall questions, so read it alongside count and coverage. It also invented source links in its study documents, for example a BleepingComputer article for the fictional Northwind company and a misnumbered NIST publication. The judge checks questions and key facts against the source, so it didn't count these.
+- **SM-2 maths.** It passes 6 of 12 cases. It uses the updated ease instead of the previous one when working out the interval, rounds the ease, and once treats a score of 3 as a fail.
+
+Hints remain the biggest gap between Claude and both Mistral models.
 
 Notes on reading these numbers:
 
