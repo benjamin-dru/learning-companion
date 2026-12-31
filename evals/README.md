@@ -35,7 +35,25 @@ The same v3 skill and hint cases (11 cases run 3 times each), judged by Claude O
 | Mistral Large (`mistral-large-latest`) | 84.8% | 8.3% | 100% | 100% | 66.7% |
 | Mistral Small (`mistral-small-latest`) | 63.6% | 16.7% | 88.9% | 100% | 26.7% |
 
-The rules for when to give the answer carry over well. The rule for nudging without giving the answer away doesn't, especially on the smaller model, so the hint wording in `SKILL.md` may be tuned to how Claude reads it. The other suites haven't been run on Mistral yet.
+The rules for when to give the answer carry over well. The rule for nudging without giving the answer away doesn't, especially on the smaller model, so the hint wording in `SKILL.md` may be tuned to how Claude reads it.
+
+### Across models (scoring, questions and SM-2)
+
+Mistral Large on the v3 skill, 31 December 2026, one run per case. Claude figures are the latest Claude run of each suite (v1 for scoring and SM-2, v2 for questions). The scoring and SM-2 rules haven't changed since v1.
+
+| Measure | Claude Sonnet 5.5 | Mistral Large |
+|---|---|---|
+| Answer scoring, exact match | 71.9% | 75.0% |
+| Answer scoring, within 1 point | 100% | 96.9% |
+| Answer scoring, mean error / bias | 0.28 / -0.22 | 0.23 / -0.10 |
+| Questions grounded in the source | 81.8% | 80.3% |
+| Questions that are applied, not recall | 64.9% | 63.6% |
+| Question count in range (1-2 per concept) | 100% | 66.7% |
+| Concept coverage | 100% | 96.7% |
+| Over-tested concepts | 2 | 5 |
+| SM-2 maths | 100% | 100% |
+
+Mistral Large matches Claude on scoring and the SM-2 maths. Its one scoring miss was a reply cut off by the length limit before it gave a score, not a wrong score. Like Claude, it tends to score partly right answers a point too low. On questions it follows the 1-2 per concept rule less closely, writing too few for SQL injection and DNS tunnelling and doubling up on some concepts. Hints remain the biggest gap between the two models.
 
 Notes on reading these numbers:
 
